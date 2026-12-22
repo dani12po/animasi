@@ -37,6 +37,80 @@ def _hex(v, fallback):
     return v.strip() if isinstance(v, str) and HEX_RE.match(v.strip()) else fallback
 
 
+def _fmt_signed(value, suffix):
+    return f"{value:+d}{suffix}"
+
+
+def _parse_pct(v, lo, hi, fallback, label, warnings):
+    m = re.match(r"^([+-]?\d+)%$", v.strip()) if isinstance(v, str) else None
+    if not m:
+        warnings.append(f'{label}: format "{v}" tidak valid; dipakai {_fmt_signed(fallback, "%")}.')
+        return _fmt_signed(fallback, "%")
+    n = int(m.group(1))
+    clamped = max(lo, min(hi, n))
+    if clamped != n:
+        warnings.append(f"{label}: nilai {n}% di luar rentang {lo}..{hi}%; di-clamp ke {_fmt_signed(clamped, '%')}.")
+    return _fmt_signed(clamped, "%")
+
+
+def _parse_hz(v, label, warnings):
+    m = re.match(r"^([+-]?\d+)Hz$", v.strip()) if isinstance(v, str) else None
+    if not m:
+        warnings.append(f'{label}: format "{v}" tidak valid; dipakai +0Hz.')
+        return "+0Hz"
+    n = int(m.group(1))
+    clamped = max(-15, min(20, n))
+    if clamped != n:
+        warnings.append(f"{label}: nilai {n}Hz di luar rentang -15..+20Hz; di-clamp ke {_fmt_signed(clamped, 'Hz')}.")
+    return _fmt_signed(clamped, "Hz")
+
+
+def _parse_jeda(v, label, warnings):
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        warnings.append(f"{label}: jeda_ms tidak valid; dipakai 200.")
+        return 200
+    n = int(round(v))
+    clamped = max(0, min(1200, n))
+    if clamped != n:
+        warnings.append(f"{label}: jeda_ms {n} di luar rentang 0..1200; di-clamp ke {clamped}.")
+    return clamped
+
+
+def _validate_frasa(frasa_in, narration, label, errors, warnings):
+    """Validasi frasa opsional; mengembalikan daftar frasa ternormalisasi atau None."""
+    if not isinstance(frasa_in, list) or not frasa_in:
+        errors.append(f'{label}: "frasa" harus array berisi minimal 1 frasa.')
+        return None
+    out = []
+    teks_parts = []
+    prev_setting = None
+    for fi, f in enumerate(frasa_in):
+        flabel = f"{label} frasa {fi + 1}"
+        if not isinstance(f, dict):
+            errors.append(f"{flabel} bukan objek.")
+            continue
+        teks = _str(f.get("teks"))
+        if not teks:
+            errors.append(f'{flabel}: "teks" kosong.')
+        elif len(teks.split()) < 3:
+            warnings.append(f'{flabel}: hanya {len(teks.split())} kata (sebaiknya minimal 3 kata).')
+        teks_parts.append(teks)
+        rate = _parse_pct(f.get("rate", "+0%"), -20, 20, 0, f"{flabel} rate", warnings)
+        pitch = _parse_hz(f.get("pitch", "+0Hz"), f"{flabel} pitch", warnings)
+        volume = _parse_pct(f.get("volume", "+0%"), -20, 20, 0, f"{flabel} volume", warnings)
+        jeda = _parse_jeda(f.get("jeda_ms", 200), flabel, warnings)
+        setting = (rate, pitch, volume)
+        if prev_setting is not None and setting == prev_setting:
+            warnings.append(f"{flabel}: setelan sama persis dengan frasa sebelumnya (sebaiknya dibedakan).")
+        prev_setting = setting
+        out.append({"teks": teks, "rate": rate, "pitch": pitch, "volume": volume, "jeda_ms": jeda})
+    gabungan = " ".join(" ".join(teks_parts).split())
+    naskah = " ".join(narration.split())
+    if gabungan and gabungan != naskah:
+        errors.append(f'{label}: gabungan teks frasa tidak sama dengan "narration". Gabungan: "{gabungan[:80]}…" vs narration: "{naskah[:80]}…"')
+    return out
+
+
 def validate_storyboard(data):
     errors, warnings = [], []
     if not isinstance(data, dict):
@@ -204,7 +278,7 @@ def validate_storyboard(data):
             warnings.append(f"{label}: sfx harus string atau null; diabaikan.")
             sfx = None
 
-        scenes.append({
+        scene_out = {
             "id": si + 1,
             "narration": narration,
             "latar": latar,
@@ -213,7 +287,12 @@ def validate_storyboard(data):
             "aktor": aktor_out,
             "objek": objek_out,
             "sfx": sfx.strip() if isinstance(sfx, str) and sfx.strip() else None,
-        })
+        }
+        if s.get("frasa") is not None:
+            frasa_out = _validate_frasa(s.get("frasa"), narration, label, errors, warnings)
+            if frasa_out is not None:
+                scene_out["frasa"] = frasa_out
+        scenes.append(scene_out)
         if narration:
             estimasi += len(narration.split()) / 2.3 + 0.3
 

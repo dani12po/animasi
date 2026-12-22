@@ -43,6 +43,10 @@
     {
       "id": 1,
       "narration": "Pak Dedi melepas bebek di sawah. Bu Sari terkikih melihatnya.",
+      "frasa": [
+        { "teks": "Pak Dedi melepas bebek di sawah.", "rate": "+0%", "pitch": "+0Hz", "volume": "+0%", "jeda_ms": 350 },
+        { "teks": "Bu Sari terkikih melihatnya.", "rate": "+8%", "pitch": "+12Hz", "volume": "+0%", "jeda_ms": 200 }
+      ],
       "latar": "sawah",
       "waktu": "pagi",
       "kamera": { "jenis": "wide", "gerak": "zoom_in", "target": "dedi" },
@@ -59,6 +63,10 @@
     {
       "id": 2,
       "narration": "Katanya bebek hanya menginjak dan merusak padi.",
+      "frasa": [
+        { "teks": "Katanya bebek hanya menginjak", "rate": "+8%", "pitch": "+12Hz", "volume": "+0%", "jeda_ms": 250 },
+        { "teks": "dan merusak padi.", "rate": "+12%", "pitch": "+15Hz", "volume": "+10%", "jeda_ms": 200 }
+      ],
       "latar": "sawah",
       "waktu": "pagi",
       "kamera": { "jenis": "medium", "gerak": "diam", "target": "sari" },
@@ -75,6 +83,10 @@
     {
       "id": 3,
       "narration": "Ia menunggu padi kuat, lalu mengawasi bebek setiap hari.",
+      "frasa": [
+        { "teks": "Ia menunggu padi kuat,", "rate": "-4%", "pitch": "+0Hz", "volume": "+0%", "jeda_ms": 400 },
+        { "teks": "lalu mengawasi bebek setiap hari.", "rate": "+0%", "pitch": "+2Hz", "volume": "+0%", "jeda_ms": 200 }
+      ],
       "latar": "sawah",
       "waktu": "siang",
       "kamera": { "jenis": "wide", "gerak": "pan", "target": "dedi" },
@@ -91,6 +103,10 @@
     {
       "id": 4,
       "narration": "Bebek memakan keong mas dan gulma di air sawah.",
+      "frasa": [
+        { "teks": "Bebek memakan keong mas", "rate": "+0%", "pitch": "+0Hz", "volume": "+0%", "jeda_ms": 300 },
+        { "teks": "dan gulma di air sawah.", "rate": "-4%", "pitch": "+0Hz", "volume": "+0%", "jeda_ms": 200 }
+      ],
       "latar": "sawah",
       "waktu": "siang",
       "kamera": { "jenis": "macro", "gerak": "diam", "target": "bebek" },

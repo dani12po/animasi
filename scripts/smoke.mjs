@@ -82,6 +82,34 @@ assert.ok("python" in pre && "ffmpeg" in pre && "playwright" in pre);
 assert.match(formatPrereqReport(pre, false), /Python/);
 console.log(`[SMOKE] prasyarat pipeline ok=${pre.ok} (python=${pre.python.ok}, ffmpeg=${pre.ffmpeg.ok}, playwright=${pre.playwright.ok}/${pre.playwright.browserOk})`);
 
+// 7b) Frasa intonasi: valid, clamp rentang, gabungan harus = narration, prompt memuat aturannya
+assert.ok(validateStoryboard(contoh).storyboard.scenes[0].frasa?.length === 2, "contoh harus punya frasa");
+const frasaClamp = validateStoryboard({
+  judul: "Uji", karakter: [{ id: "a", nama: "A", baju: "#112233", penutup_kepala: "" }],
+  scenes: [{
+    id: 1, narration: "Satu dua tiga empat lima", latar: "sawah", waktu: "pagi",
+    kamera: { jenis: "medium", gerak: "diam", target: "" }, aktor: [], objek: [], sfx: null,
+    frasa: [
+      { teks: "Satu dua tiga", rate: "+99%", pitch: "+99Hz", volume: "-99%", jeda_ms: 9999 },
+      { teks: "empat lima", rate: "+99%", pitch: "+99Hz", volume: "-99%", jeda_ms: -5 },
+    ],
+  }],
+});
+assert.deepEqual(frasaClamp.errors, []);
+const f0 = frasaClamp.storyboard.scenes[0].frasa;
+assert.equal(f0[0].rate, "+20%"); assert.equal(f0[0].pitch, "+20Hz"); assert.equal(f0[0].volume, "-20%"); assert.equal(f0[0].jeda_ms, 1200);
+assert.equal(f0[1].jeda_ms, 0);
+assert.ok(frasaClamp.warnings.some((w) => w.includes("frasa 2") && w.includes("setelan sama")), "frasa berurutan setelan sama harus diperingatkan");
+const frasaMismatch = validateStoryboard({
+  judul: "Uji", karakter: [{ id: "a", nama: "A", baju: "#112233", penutup_kepala: "" }],
+  scenes: [{ id: 1, narration: "Teks yang berbeda sama sekali", frasa: [{ teks: "Ini teks lain sama sekali", rate: "+0%", pitch: "+0Hz", volume: "+0%", jeda_ms: 200 }] }],
+});
+assert.ok(frasaMismatch.errors.some((e) => e.includes("gabungan teks frasa")), "gabungan frasa != narration harus error");
+const promptIntonasi = buildStoryboardPrompt("Bebek di sawah", { durationSeconds: 15, judulTerpakai: [] });
+assert.match(promptIntonasi, /NARASI DAN INTONASI/);
+assert.match(promptIntonasi, /Penasaran: rate -10%/);
+assert.match(promptIntonasi, /"frasa"/);
+
 // 8) File pipeline ada; Remotion lama sudah hilang
 for (const f of ["bot.js", "tts.py", "render.py", "validate.py", "engine.html", "requirements.txt", "contoh-storyboard.json", "lib/storyboard.js", "lib/pipeline.js"]) {
   assert.ok(fs.existsSync(path.join(config.projectRoot, f)), `hilang: ${f}`);
