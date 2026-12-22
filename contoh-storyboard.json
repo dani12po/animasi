@@ -1,0 +1,105 @@
+{
+  "judul": "Pak Dedi Dilepas Bebeknya di Sawah",
+  "peringatan": null,
+  "tts": { "voice": "id-ID-ArdiNeural", "rate": "+8%", "pitch": "-2Hz" },
+  "karakter": [
+    { "id": "dedi", "nama": "Pak Dedi", "baju": "#d64541", "penutup_kepala": "caping" },
+    { "id": "sari", "nama": "Bu Sari", "baju": "#3b82f6", "penutup_kepala": "kerudung merah muda" }
+  ],
+  "props": [
+    {
+      "id": "bebek",
+      "bentuk": [
+        { "tipe": "sphere", "ukuran": [0.34, 0.26, 0.46], "posisi": [0, 0.38, 0], "warna": "#ffffff" },
+        { "tipe": "sphere", "ukuran": [0.19], "posisi": [0, 0.62, 0.38], "warna": "#ffffff" },
+        { "tipe": "cone", "ukuran": [0.1, 0.24], "posisi": [0, 0.58, 0.56], "warna": "#f59e0b", "rotasi": [1.5708, 0, 0] },
+        { "tipe": "sphere", "ukuran": [0.04], "posisi": [-0.1, 0.67, 0.5], "warna": "#1c1c22" },
+        { "tipe": "sphere", "ukuran": [0.04], "posisi": [0.1, 0.67, 0.5], "warna": "#1c1c22" },
+        { "tipe": "cylinder", "ukuran": [0.035, 0.035, 0.22], "posisi": [-0.14, 0.11, 0.05], "warna": "#f59e0b" },
+        { "tipe": "cylinder", "ukuran": [0.035, 0.035, 0.22], "posisi": [0.14, 0.11, 0.05], "warna": "#f59e0b" },
+        { "tipe": "cone", "ukuran": [0.16, 0.3], "posisi": [0, 0.48, -0.42], "warna": "#f8fafc", "rotasi": [-0.9, 0, 0] }
+      ]
+    },
+    {
+      "id": "keong",
+      "bentuk": [
+        { "tipe": "sphere", "ukuran": [0.2, 0.16, 0.2], "posisi": [0, 0.18, 0], "warna": "#b07d4f" },
+        { "tipe": "cylinder", "ukuran": [0.016, 0.016, 0.22], "posisi": [-0.08, 0.33, 0.08], "warna": "#8a5a33", "rotasi": [0.35, 0, 0.35] },
+        { "tipe": "cylinder", "ukuran": [0.016, 0.016, 0.22], "posisi": [0.08, 0.33, 0.08], "warna": "#8a5a33", "rotasi": [0.35, 0, -0.35] },
+        { "tipe": "sphere", "ukuran": [0.032], "posisi": [-0.13, 0.45, 0.12], "warna": "#1c1c22" },
+        { "tipe": "sphere", "ukuran": [0.032], "posisi": [0.13, 0.45, 0.12], "warna": "#1c1c22" }
+      ]
+    },
+    {
+      "id": "padi",
+      "bentuk": [
+        { "tipe": "cone", "ukuran": [0.16, 0.6], "posisi": [0, 0.3, 0], "warna": "#57a83e" },
+        { "tipe": "cone", "ukuran": [0.12, 0.45], "posisi": [0.18, 0.22, 0.1], "warna": "#6fbf4e" },
+        { "tipe": "cone", "ukuran": [0.12, 0.45], "posisi": [-0.18, 0.22, -0.08], "warna": "#4c9435" }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "Pak Dedi melepas bebek di sawah. Bu Sari terkikih melihatnya.",
+      "latar": "sawah",
+      "waktu": "pagi",
+      "kamera": { "jenis": "wide", "gerak": "zoom_in", "target": "dedi" },
+      "aktor": [
+        { "id": "dedi", "posisi": [-1.25, 0, 1.7], "aksi": "jongkok", "ekspresi": "netral" },
+        { "id": "sari", "posisi": [1.15, 0, 1.1], "aksi": "menunjuk", "ekspresi": "tertawa" }
+      ],
+      "objek": [
+        { "prop": "bebek", "posisi": [0.3, 0, 1.2], "jumlah": 3, "animasi": "berjalan" },
+        { "prop": "keong", "posisi": [1.3, 0, 2.1], "jumlah": 3, "animasi": "diam" }
+      ],
+      "sfx": "gemercik_air"
+    },
+    {
+      "id": 2,
+      "narration": "Katanya bebek hanya menginjak dan merusak padi.",
+      "latar": "sawah",
+      "waktu": "pagi",
+      "kamera": { "jenis": "medium", "gerak": "diam", "target": "sari" },
+      "aktor": [
+        { "id": "sari", "posisi": [0.5, 0, 0.9], "aksi": "menunjuk", "ekspresi": "senyum_sinis" },
+        { "id": "dedi", "posisi": [-0.9, 0, 0.9], "aksi": "diam", "ekspresi": "netral" }
+      ],
+      "objek": [
+        { "prop": "bebek", "posisi": [0.8, 0, 1.9], "jumlah": 2, "animasi": "berjalan" },
+        { "prop": "padi", "posisi": [-0.7, 0, 2.0], "jumlah": 4, "animasi": "berayun" }
+      ],
+      "sfx": null
+    },
+    {
+      "id": 3,
+      "narration": "Ia menunggu padi kuat, lalu mengawasi bebek setiap hari.",
+      "latar": "sawah",
+      "waktu": "siang",
+      "kamera": { "jenis": "wide", "gerak": "pan", "target": "dedi" },
+      "aktor": [
+        { "id": "dedi", "posisi": [-1.8, 0, 1.4], "aksi": "jalan", "ekspresi": "bangga" }
+      ],
+      "objek": [
+        { "prop": "bebek", "posisi": [0.6, 0, 2.0], "jumlah": 4, "animasi": "bergerombol" },
+        { "prop": "keong", "posisi": [-0.6, 0, 2.4], "jumlah": 3, "animasi": "diam" },
+        { "prop": "padi", "posisi": [1.6, 0, 1.2], "jumlah": 3, "animasi": "berayun" }
+      ],
+      "sfx": "patuk_makan"
+    },
+    {
+      "id": 4,
+      "narration": "Bebek memakan keong mas dan gulma di air sawah.",
+      "latar": "sawah",
+      "waktu": "siang",
+      "kamera": { "jenis": "macro", "gerak": "diam", "target": "bebek" },
+      "aktor": [],
+      "objek": [
+        { "prop": "bebek", "posisi": [0, 0, 1.2], "jumlah": 1, "animasi": "berjalan" },
+        { "prop": "keong", "posisi": [0.9, 0, 1.7], "jumlah": 2, "animasi": "diam" }
+      ],
+      "sfx": "patuk_makan"
+    }
+  ]
+}

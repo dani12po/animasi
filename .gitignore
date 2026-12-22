@@ -1,0 +1,12 @@
+node_modules/
+.env
+data/
+work/
+hasil/
+vendor/
+__pycache__/
+*.pyc
+*.zip
+*.log
+.DS_Store
+.claude-data/

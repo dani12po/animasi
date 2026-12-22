@@ -1,0 +1,4 @@
+# Dependensi pipeline video (Python). Instal:  py -m pip install -r requirements.txt
+# Lalu instal browser Playwright:             py -m playwright install chromium
+edge-tts>=7.0,<8
+playwright>=1.40,<2

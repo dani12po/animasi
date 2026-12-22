@@ -1,0 +1,23 @@
+services:
+  bot:
+    build: .
+    # Script terminal bersifat interaktif:
+    #   docker compose run --rm bot
+    stdin_open: true
+    tty: true
+    environment:
+      CHROMIUM_PATH: /usr/bin/chromium
+      PYTHON_CMD: python3
+      DATA_DIR: /app/data
+      WORK_DIR: /app/work
+      OUTPUT_DIR: /app/hasil
+    volumes:
+      - ./data:/app/data
+      - ./work:/app/work
+      - ./hasil:/app/hasil
+      - ./assets:/app/assets:ro
+      # Login Claude (`claude auth login`) di dalam container tersimpan di
+      # /home/appuser/.claude container. Agar login tidak hilang saat container
+      # dibuat ulang, uncomment baris berikut (folder khusus container ini,
+      # JANGAN bagikan ke orang lain):
+      # - ./.claude-data:/home/appuser/.claude
