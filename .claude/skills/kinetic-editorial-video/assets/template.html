@@ -1,0 +1,90 @@
+<!doctype html><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,'Inter Display',Arial,sans-serif;background:#0a0807;color:#f4f1ea}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.showcase #stage{background:radial-gradient(ellipse 80% 40% at 50% 55%,color-mix(in srgb,var(--accent) 55%,#000),#0a0807 75%)}
+#head{position:absolute;top:165px;width:100%;text-align:center;font-size:54px;font-weight:500;line-height:1.55}
+#head b{color:var(--hi);font-weight:600}
+#mon{position:absolute;left:25px;top:500px;width:1030px;height:1060px;background:#161514;border:10px solid #050505;border-radius:18px;box-shadow:0 40px 90px #000c;transform:perspective(2600px) rotateY(9deg) rotateZ(-1.5deg)}
+#thumbs{position:absolute;left:14px;top:60px;width:165px;height:780px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+#thumbs>div{height:118px;flex:none;border-radius:8px;overflow:hidden;position:relative;border:2px solid #333}
+#thumbs>div>i{position:absolute;left:0;top:0;width:476px;height:846px;transform:scale(.338);transform-origin:0 0;margin-top:-40px;font-style:normal}
+#chat{position:absolute;left:192px;top:60px;width:310px;height:510px;background:#232220;border-radius:14px;padding:16px;overflow:hidden;font-size:20px;line-height:1.4}
+#chat h4{font-size:21px;margin-bottom:12px;position:relative;z-index:2;background:#232220}
+#log{position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;gap:14px}
+#log .u{align-self:flex-end;background:#0d0d0c;padding:10px 14px;border-radius:12px;max-width:230px}
+#rawbox{position:absolute;left:192px;top:590px;width:310px;height:250px}
+#rawbox small,#edlabel{font-size:18px;font-weight:700;color:#bbb}
+#raw{width:310px;height:215px;margin-top:8px;border-radius:10px;object-fit:cover;background:#2b4a4a;display:block}
+#edlabel{position:absolute;left:520px;top:26px;color:var(--accent)}
+#tc{position:absolute;right:20px;top:24px;font:20px monospace}
+#tl{position:absolute;left:192px;right:14px;top:875px;height:150px}
+#screen{position:absolute;width:476px;height:846px;overflow:hidden;background:#000}
+.showcase #screen{left:520px;top:60px;width:476px;height:790px;border-radius:12px}
+.showcase #scale{position:absolute;left:0;top:-28px}
+.clean #head,.clean #thumbs,.clean #chat,.clean #rawbox,.clean #edlabel,.clean #tc,.clean #tl{display:none}
+.clean #mon{left:0;top:0;width:1080px;height:1920px;border:0;border-radius:0;transform:none;box-shadow:none}
+.clean #screen{transform:scale(2.2689);transform-origin:0 0}
+/* scenes: canvas 476x846 */
+.sc{position:absolute;inset:0;width:476px;height:846px;overflow:hidden}
+.paper{background:#efebe2;color:#141312}.dark{background:radial-gradient(ellipse at 50% 35%,#4a4b49,#050505 70%);color:#fff}
+.red{background:var(--accent);color:#fff}.swarm{background:var(--accent);color:#fff}
+.mast{position:absolute;left:28px;right:28px;top:42px;border-bottom:1.5px solid currentColor;padding-bottom:8px;display:flex;justify-content:space-between;font-size:13px}
+.disc{position:absolute;left:78px;top:330px;width:320px;height:320px;border-radius:50%;background:var(--accent)}
+.cut{position:absolute;left:0;bottom:0;width:476px;height:560px;object-fit:contain;object-position:bottom;filter:grayscale(1) contrast(1.15)}
+.block{position:absolute;left:110px;top:300px;width:310px;height:370px;background:var(--accent)}
+.card{position:absolute;left:58px;top:340px;width:320px;height:380px;object-fit:cover;filter:grayscale(1) contrast(1.15);box-shadow:0 20px 30px #0005;background:#777}
+.ball{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ddd,#555 55%,#111)}
+.ball.hero{left:148px;top:470px;width:180px;height:180px}
+.words{position:absolute;left:24px;right:24px;top:130px;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:12px;text-align:center;line-height:1.08}
+.words span{font-size:40px;font-weight:300;letter-spacing:-.02em;display:inline-block}
+.words span.em{font-size:82px;font-weight:800;letter-spacing:-.045em}
+.paper .words span.em:last-of-type{color:var(--accent)}
+.dark .words span.em{text-shadow:0 0 28px #fff9}
+.strike{position:absolute;height:7px;background:var(--accent);left:0;top:55%}
+</style>
+<div id="stage"><div id="head"></div><div id="mon">
+<div id="thumbs"></div><div id="chat"><h4 id="appname"></h4><div id="log"></div></div>
+<div id="rawbox"><small>RAW</small><img id="raw"></div>
+<div id="edlabel">EDITED</div><div id="tc"></div>
+<div id="screen"><div id="scale"></div></div><canvas id="tl" width="810" height="150"></canvas></div></div>
+<script>
+let P,cur=-1;
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-clamp(x),3),$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rnd=i=>{const x=Math.sin(i*91.7)*43758.5;return x-Math.floor(x)};
+function scene(s,t){
+  const st=s.style||'paper',age=t-s.start,dur=s.end-s.start,z=1+0.06*clamp(age/dur);
+  let h=`<div class="sc ${st}" style="filter:blur(${(1-clamp(age/.16))*14}px)">`;
+  if(st==='paper')h+=`<div class="mast"><span>${esc(P.speaker||'')}</span><span>${esc(P.topic||'')}</span><span>${s.n+1}</span></div>`;
+  const img=s.image, cut=s.cutout?P.cutout:null;
+  if(st==='swarm')for(let i=0;i<120;i++){const d=50+rnd(i)*65,fall=ease((age-rnd(i+7)*.6)/.7);h+=`<div class="ball" style="width:${d}px;height:${d}px;left:${rnd(i+1)*520-60}px;top:${-160+fall*(rnd(i+2)*1000+60)}px"></div>`}
+  if(cut){h+=`<div class="disc" style="transform:scale(${ease(age/.4)*z})"></div><img class="cut" style="transform:scale(${z});transform-origin:bottom" src="${cut}">`}
+  else if(img){h+=`<div class="block" style="transform:translate(${(1-ease(age/.45))*200}px,0)"></div><img class="card" style="transform:translateY(${(1-ease(age/.4))*300}px) scale(${z})" src="${img}">`}
+  else if(st==='dark')h+=`<div class="ball hero" style="transform:translateY(${-600*(1-ease(age/.6))}px) rotate(${age*40}deg)"></div>`;
+  h+='<div class="words">';
+  for(const w of s.words){const a=ease((t-w.start)/.18);
+    h+=`<span class="${w.em?'em':''}" style="opacity:${a};transform:translateY(${(1-a)*30}px) scale(${1+(1-a)*.25});filter:blur(${(1-a)*8}px);${w.em?'flex-basis:auto;':''}position:relative">${esc(w.text)}${w.strike?`<i class="strike" style="width:${ease((t-w.end)/.25)*100}%"></i>`:''}</span>`}
+  return h+'</div></div>';
+}
+window.init=p=>{P=p;document.body.className=p.mode||'showcase';
+  const r=document.documentElement.style;r.setProperty('--accent',p.accent||'#d3143c');r.setProperty('--hi',p.highlight||'#d9805f');
+  $('head').innerHTML=esc(p.headline||'').replace(/\*(.+?)\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+  $('appname').textContent=p.app_name||'AI Editor';
+  p.scenes.forEach((s,i)=>s.n=i)};
+window.renderAt=async(t,rawSrc)=>{
+  let i=P.scenes.findIndex(s=>t>=s.start&&t<s.end); if(i<0)i=t<P.scenes[0].start?0:P.scenes.length-1;
+  $('scale').innerHTML=scene(P.scenes[i],t);
+  if(i!==cur){cur=i;
+    $('thumbs').innerHTML=P.scenes.slice(0,i+1).slice(-6).map(s=>`<div><i>${scene(s,s.end-.01)}</i></div>`).join('');
+    $('log').innerHTML=`<div class="u">${esc(P.prompt||'Edit this speech. Don’t change a word.')}</div>`+P.scenes.slice(0,i+1).map(s=>`<div>${esc(s.note||'Placed scene '+(s.n+1))}</div>`).join('')}
+  if(rawSrc)$('raw').src=rawSrc;
+  $('tc').textContent=new Date(t*1000).toISOString().substr(14,8);
+  const c=$('tl').getContext('2d'),W=810,D=P.duration;c.clearRect(0,0,W,150);
+  P.scenes.forEach((s,k)=>{c.fillStyle=k===i?'#ff2a52':'#6d1426';if(s.start<=t)c.fillRect(s.start/D*W,10,(s.end-s.start)/D*W-3,38)});
+  const pk=P.peaks||[];pk.forEach((v,k)=>{const x=k/pk.length*W;c.fillStyle=x<t/D*W?'#d3143c':'#555';c.fillRect(x,100-v*40,2,v*80+1)});
+  c.fillStyle='#fff';c.fillRect(t/D*W,0,3,150);
+  await Promise.all([...document.images].filter(m=>m.getAttribute('src')).map(m=>m.decode().catch(()=>{})));
+};
+</script>

@@ -1,0 +1,496 @@
+{
+ "fps": 30,
+ "characters": [
+  {
+   "id": "bos",
+   "at": [
+    1.6,
+    1.6
+   ],
+   "hat": "fez",
+   "hatColor": 5974662,
+   "shirt": 14721838,
+   "stripe": 8010514,
+   "mustache": true,
+   "glasses": true,
+   "size": 1.08
+  },
+  {
+   "id": "tani",
+   "at": [
+    -1.4,
+    1.8
+   ],
+   "hat": "straw",
+   "shirt": 4161472,
+   "pants": 4863012
+  },
+  {
+   "id": "ani",
+   "at": [
+    -3.6,
+    -1.2
+   ],
+   "hat": "veil",
+   "hatColor": 3120783,
+   "shirt": 3120783
+  },
+  {
+   "id": "dodi",
+   "at": [
+    3.7,
+    -1.2
+   ],
+   "hair": "spiky",
+   "shirt": 14176316,
+   "size": 0.85
+  }
+ ],
+ "props": [
+  {
+   "type": "house",
+   "at": [
+    0,
+    -5.2
+   ]
+  },
+  {
+   "type": "dirt",
+   "at": [
+    0,
+    1
+   ],
+   "w": 2.6,
+   "d": 9
+  },
+  {
+   "type": "pond",
+   "at": [
+    -3.6,
+    1.8
+   ],
+   "w": 3.4,
+   "d": 3
+  },
+  {
+   "type": "pond",
+   "at": [
+    3.8,
+    1.8
+   ],
+   "w": 3.4,
+   "d": 3
+  },
+  {
+   "type": "fish",
+   "id": "ikan_kiri",
+   "at": [
+    -3.6,
+    1.8
+   ],
+   "kind": "pink",
+   "n": 9,
+   "r": 1.3
+  },
+  {
+   "type": "fish",
+   "id": "ikan_kanan",
+   "at": [
+    3.8,
+    1.8
+   ],
+   "kind": "silver",
+   "n": 8,
+   "r": 1.3
+  },
+  {
+   "type": "fish",
+   "id": "predator",
+   "at": [
+    -3.6,
+    1.8
+   ],
+   "kind": "predator",
+   "n": 5,
+   "r": 1.1,
+   "jump": true,
+   "shots": [
+    4,
+    5
+   ]
+  },
+  {
+   "type": "deck",
+   "at": [
+    -3.6,
+    4.2
+   ]
+  },
+  {
+   "type": "bucket",
+   "at": [
+    -1.9,
+    3.3
+   ]
+  },
+  {
+   "type": "fence",
+   "at": [
+    1.55,
+    -1.2
+   ],
+   "rot": 90,
+   "n": 6
+  },
+  {
+   "type": "palm",
+   "at": [
+    -5.2,
+    -3.8
+   ]
+  },
+  {
+   "type": "palm",
+   "at": [
+    6,
+    -1.6
+   ]
+  },
+  {
+   "type": "tree",
+   "at": [
+    4.8,
+    -5
+   ]
+  },
+  {
+   "type": "tree",
+   "at": [
+    -8,
+    -7
+   ]
+  },
+  {
+   "type": "sign",
+   "at": [
+    5.2,
+    -1.4
+   ],
+   "text": "KOLAM BARU\nbibit pilihan",
+   "scale": 0.8,
+   "rot": -15
+  },
+  {
+   "type": "sacks",
+   "at": [
+    5.6,
+    4.2
+   ],
+   "n": 5,
+   "rot": -25
+  },
+  {
+   "type": "truck",
+   "at": [
+    -6.6,
+    -1.6
+   ],
+   "rot": 25
+  },
+  {
+   "type": "grass",
+   "at": [
+    -1,
+    5.5
+   ],
+   "n": 60,
+   "r": 2.5
+  },
+  {
+   "type": "grass",
+   "at": [
+    5,
+    -3
+   ],
+   "n": 50,
+   "r": 2
+  },
+  {
+   "type": "rocks",
+   "at": [
+    0,
+    2
+   ],
+   "n": 50,
+   "r": 1.2
+  }
+ ],
+ "shots": [
+  {
+   "line": "Di desa ini, ada dua kolam ikan.",
+   "camera": {
+    "shot": "wide",
+    "target": [
+     0,
+     0.8,
+     0
+    ],
+    "height": 8,
+    "dist": 17,
+    "orbit": 18
+   }
+  },
+  {
+   "line": "Juragan Baron selalu pamer.",
+   "highlight": [
+    "pamer"
+   ],
+   "talk": "bos",
+   "camera": {
+    "shot": "close",
+    "on": "bos",
+    "angle": -10
+   },
+   "actions": [
+    {
+     "who": "bos",
+     "face": "smug",
+     "pose": "hips",
+     "emote": "star"
+    }
+   ]
+  },
+  {
+   "line": "Pakannya paling mahal!",
+   "highlight": [
+    "mahal"
+   ],
+   "talk": "bos",
+   "camera": {
+    "shot": "medium",
+    "on": "bos",
+    "angle": 30
+   },
+   "actions": [
+    {
+     "who": "bos",
+     "face": "laugh",
+     "pose": "cheer"
+    },
+    {
+     "who": "ani",
+     "face": "neutral",
+     "look": "bos"
+    }
+   ]
+  },
+  {
+   "line": "Tapi Pak Tarman cuma tersenyum.",
+   "highlight": [
+    "tersenyum"
+   ],
+   "camera": {
+    "shot": "medium",
+    "on": "tani",
+    "angle": -25
+   },
+   "actions": [
+    {
+     "who": "tani",
+     "face": "happy",
+     "pose": "hips",
+     "look": "bos"
+    },
+    {
+     "who": "bos",
+     "face": "neutral",
+     "pose": "idle"
+    }
+   ]
+  },
+  {
+   "line": "Di kolamnya, ada pemburu kecil.",
+   "highlight": [
+    "pemburu"
+   ],
+   "camera": {
+    "shot": "high",
+    "target": [
+     -3.6,
+     0.5,
+     1.8
+    ],
+    "height": 5.5,
+    "dist": 6.5,
+    "angle": 20,
+    "orbit": -30
+   },
+   "actions": [
+    {
+     "who": "tani",
+     "to": [
+      -1.6,
+      3.6
+     ]
+    }
+   ]
+  },
+  {
+   "line": "Juragan langsung kaget!",
+   "highlight": [
+    "kaget!"
+   ],
+   "shake": true,
+   "talk": "bos",
+   "camera": {
+    "shot": "close",
+    "on": "bos",
+    "angle": -20
+   },
+   "actions": [
+    {
+     "who": "bos",
+     "face": "shock",
+     "pose": "point",
+     "emote": "!",
+     "look": "tani"
+    }
+   ]
+  },
+  {
+   "line": "Malamnya, kolam Juragan bau.",
+   "highlight": [
+    "bau"
+   ],
+   "time": "murky",
+   "effects": [
+    "stink"
+   ],
+   "effectAt": [
+    3.8,
+    1.8
+   ],
+   "camera": {
+    "shot": "high",
+    "target": [
+     3.8,
+     0.5,
+     1.8
+    ],
+    "height": 5,
+    "dist": 8,
+    "angle": -15
+   },
+   "actions": [
+    {
+     "who": "bos",
+     "face": "sad",
+     "pose": "idle",
+     "to": [
+      2,
+      3.4
+     ]
+    }
+   ]
+  },
+  {
+   "line": "Ia pun diam di bawah hujan.",
+   "time": "night",
+   "effects": [
+    "rain"
+   ],
+   "camera": {
+    "shot": "medium",
+    "on": "bos",
+    "angle": 10
+   },
+   "actions": [
+    {
+     "who": "bos",
+     "face": "sad",
+     "emote": "broke"
+    }
+   ]
+  },
+  {
+   "line": "Pagi harinya, ia minta diajari.",
+   "highlight": [
+    "diajari."
+   ],
+   "talk": "bos",
+   "time": "sunset",
+   "camera": {
+    "shot": "medium",
+    "target": [
+     0,
+     1.5,
+     2.4
+    ],
+    "dist": 8,
+    "angle": 0
+   },
+   "actions": [
+    {
+     "who": "bos",
+     "to": [
+      0.7,
+      2.6
+     ],
+     "face": "sad",
+     "look": "tani",
+     "pose": "think"
+    },
+    {
+     "who": "tani",
+     "to": [
+      -0.7,
+      2.6
+     ],
+     "face": "happy",
+     "look": "bos",
+     "emote": "idea"
+    }
+   ]
+  },
+  {
+   "line": "Ilmu lebih mahal dari pakan.",
+   "highlight": [
+    "Ilmu"
+   ],
+   "camera": {
+    "shot": "wide",
+    "target": [
+     0,
+     1,
+     1
+    ],
+    "height": 4,
+    "dist": 13,
+    "orbit": -20,
+    "push": 0.2
+   },
+   "actions": [
+    {
+     "who": "bos",
+     "face": "happy",
+     "pose": "wave"
+    },
+    {
+     "who": "tani",
+     "face": "laugh",
+     "pose": "cheer"
+    },
+    {
+     "who": "ani",
+     "face": "happy",
+     "pose": "cheer"
+    },
+    {
+     "who": "dodi",
+     "face": "laugh",
+     "pose": "wave"
+    }
+   ]
+  }
+ ]
+}

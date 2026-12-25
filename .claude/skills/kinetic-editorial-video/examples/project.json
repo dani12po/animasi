@@ -1,0 +1,84 @@
+{
+ "words": "words.json",
+ "mode": "showcase",
+ "headline": "Diedit oleh AI\nKomen *SKILL* untuk panduan",
+ "app_name": "AI Editor",
+ "prompt": "Edit pidato ini. Jangan ubah satu kata pun.",
+ "speaker": "Contoh",
+ "topic": "Tentang gagal",
+ "scenes": [
+  {
+   "words": [
+    0,
+    2
+   ],
+   "style": "paper",
+   "emphasis": [
+    2
+   ],
+   "note": "Kertas, hitam, dan satu merah.",
+   "cutout": true
+  },
+  {
+   "words": [
+    3,
+    6
+   ],
+   "style": "dark",
+   "emphasis": [
+    4
+   ],
+   "note": "“Gagal.” Ruangan jadi gelap."
+  },
+  {
+   "words": [
+    7,
+    7
+   ],
+   "style": "swarm",
+   "emphasis": [
+    7
+   ],
+   "note": "Mereka: dibuat ramai."
+  },
+  {
+   "words": [
+    8,
+    11
+   ],
+   "style": "paper",
+   "emphasis": [
+    11
+   ],
+   "note": "Tidak menyerah: naik tangga.",
+   "image": "stairs.svg"
+  },
+  {
+   "words": [
+    12,
+    13
+   ],
+   "style": "dark",
+   "emphasis": [
+    13
+   ],
+   "strike": [
+    13
+   ],
+   "note": "“Kegagalan” dicoret."
+  },
+  {
+   "words": [
+    14,
+    15
+   ],
+   "style": "paper",
+   "emphasis": [
+    15
+   ],
+   "note": "Selesai. Semua kata utuh.",
+   "cutout": true
+  }
+ ],
+ "cutout": "subject.svg"
+}
